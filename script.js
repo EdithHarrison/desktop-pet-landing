@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
         fetch(url, { method: 'POST', mode: 'cors', keepalive: true });
     }
 
-    document.querySelectorAll('a[href$=".zip"], a[href$=".dmg"]').forEach((link) => {
+    document.querySelectorAll('a[href$=".zip"], a[href$=".dmg"], a[href$=".exe"]').forEach((link) => {
         link.addEventListener('click', recordDownloadClick);
     });
 
