@@ -57,10 +57,18 @@ body {
     font-family: 'Courier New', monospace;
 }
 
-.nav-logo i {
+.nav-logo i,
+.nav-logo .logo-mark {
     margin-right: 8px;
     font-size: 1.8rem;
     color: #000;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
 .nav-menu {
@@ -1146,7 +1154,8 @@ button.btn-download {
     color: #ffffff;
 }
 
-.footer-logo i {
+.footer-logo i,
+.footer-logo .logo-mark {
     margin-right: 8px;
     font-size: 1.8rem;
 }
