@@ -65,12 +65,12 @@
         "name": "Desktop Pet"
       },
       "screenshot": "https://desktoppet.app/assets/app_icon.png",
-      "softwareVersion": "1.4",
+      "softwareVersion": "1.4.1",
       "datePublished": "2025-10-03",
-      "dateModified": "2026-11-18"
+      "dateModified": "2026-12-16"
     }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261116e">
+    <link rel="stylesheet" href="styles.css?v=20261216a">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P:wght@400&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -245,16 +245,23 @@
                         <i class="fab fa-apple"></i>
                     </div>
                     <h3>macOS</h3>
-                    <p>macOS 10.15 or later</p>
+                    <p>macOS 12 Monterey or later. Choose the download that matches your Mac.</p>
                     <div class="download-info">
-                        <span class="file-size">~172 MB</span>
-                        <span class="file-format">DMG Installer</span>
+                        <span class="file-size">DMG</span>
+                        <span class="file-format">Two installers</span>
                     </div>
-                    <a href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Installer_V1.4.dmg" class="btn btn-download" id="download-macos">
-                        <i class="fas fa-download"></i>
-                        Download for macOS
-                    </a>
-                    <small>v1.4 • Released November 18, 2026</small>
+                    <div class="download-choices">
+                        <a href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Installer_V1.4.1_AppleSilicon.dmg" class="btn btn-download" id="download-macos-apple-silicon">
+                            <i class="fas fa-download"></i>
+                            Download for Apple Silicon
+                        </a>
+                        <a href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Installer_V1.4.1_Intel.dmg" class="btn btn-download" id="download-macos-intel">
+                            <i class="fas fa-download"></i>
+                            Download for Intel
+                        </a>
+                    </div>
+                    <small>v1.4.1 • macOS fix. Windows remains v1.4.</small>
+                    <p class="processor-help">Open the Apple menu and choose <strong>About This Mac</strong>. Apple Silicon Macs show <strong>Chip</strong> with an Apple M-series name. Intel Macs show <strong>Processor</strong> with an Intel name.</p>
                     <div class="installation-instructions">
                         <h4>Installation Instructions:</h4>
                         <ol>
@@ -268,9 +275,10 @@
                     <div class="download-requirements">
                         <h4>System Requirements:</h4>
                         <ul>
-                            <li>macOS 10.15 (Catalina) or later</li>
-                            <li>Intel or Apple Silicon processor</li>
-                            <li>150 MB free disk space</li>
+                            <li>macOS 12 (Monterey) or later</li>
+                            <li>The Apple Silicon download for an M-series chip</li>
+                            <li>The Intel download for an Intel processor</li>
+                            <li>400 MB free disk space</li>
                             <li>Metal-compatible graphics</li>
                         </ul>
                     </div>
