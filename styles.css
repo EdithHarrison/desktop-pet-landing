@@ -826,23 +826,6 @@ body {
     transform: translateY(-2px);
 }
 
-.download-choices {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-}
-
-.download-choices .btn-download {
-    margin-bottom: 0;
-}
-
-.processor-help {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0 0 1.5rem;
-}
-
 .download-card small {
     color: white;
     font-size: 0.85rem;
