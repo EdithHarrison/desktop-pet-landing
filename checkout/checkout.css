@@ -1,0 +1,80 @@
+/* Static checkout pages keep both links visible without the site's menu script. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.navbar {
+    position: static;
+}
+
+.nav-container {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 70px;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+}
+
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.nav-link:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+}
+
+.hero {
+    flex: 1 0 auto;
+    min-height: auto;
+    justify-content: center;
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.announcement-card {
+    position: relative;
+    width: min(100%, 36rem);
+    padding: 0;
+    text-align: center;
+    box-shadow: 6px 6px #000;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    padding: 0.5rem 1rem;
+    border-bottom: 4px solid #000;
+    background: #fbbf24;
+    font-size: 1.25rem;
+}
+
+.announcement-card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+.announcement-card p {
+    margin: 0;
+    padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero {
+        margin: 0.75rem;
+    }
+}
