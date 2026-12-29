@@ -1661,29 +1661,34 @@ button.btn-download {
     }
 }
 
-/* Kit uses its own form markup; keep the provider badge legible. */
+/* Transparent newsletter embed; retain and brighten the Kit provider badge. */
 .newsletter-content { min-width: 0; max-width: 100%; width: 100%; }
 .subscription-form {
     display: block;
-    background: #fff;
-    color: #111;
-    border: 2px solid #000;
-    padding: 0.75rem;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    padding: 0;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
 }
 .subscription-form .formkit-form { max-width: 100% !important; margin: 0 auto; }
+.subscription-form .formkit-form > :first-child {
+    padding: 0 !important;
+}
 .subscription-form input[type="email"],
 .subscription-form button[type="submit"] {
     border-radius: 0 !important;
 }
 .subscription-form input[type="email"]:focus-visible,
 .subscription-form button[type="submit"]:focus-visible {
-    outline: 3px solid #000;
+    outline: 3px solid #fbbf24;
     outline-offset: 2px;
 }
-.subscription-form p { color: #111; }
+.subscription-form .formkit-powered-by-convertkit[data-variant="dark"] {
+    filter: invert(1);
+}
 .subscription-note a { color: #ffdf75; text-decoration: underline; }
 
 /* Footer Donation Section */
