@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <base href="/v2/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Desktop Pet V2 Preview | Meet Oliver</title>
+    <link rel="icon" href="paw.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="phone.css">
+    <script defer src="navigation.js"></script>
+    <script defer src="preview.js"></script>
+    <script defer src="phone.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="updates.js"></script>
+</head>
+<body>
+<nav class="bar">
+    <a class="brand" href="#"><img src="paw.png" alt="">Desktop Pet</a>
+    <div id="links">
+        <a href="#pets">Meet the Pets</a><a href="#features">Features</a>
+        <a href="#pricing">Pricing</a><a href="/support.html">Support</a>
+    </div>
+    <a href="#download" class="cta">Download Free</a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Navigation" aria-controls="links">☰</button>
+</nav>
+<main>
+<section class="hero">
+    <div>
+        <b class="label">Desktop Pet V2 Preview</b>
+        <h1>A little company<br>for your workday.</h1>
+        <p>Meet Oliver, your free desktop companion.</p>
+        <div class="actions"><a class="cta" href="#download">Download Free</a>
+            <button id="try" aria-haspopup="dialog">Try Oliver <span>↗</span></button></div>
+        <small>Available now for Mac and Windows · V1</small>
+        <div class="proof" hidden><b>✓</b> <strong id="download-count"></strong> lifetime downloads</div>
+    </div>
+    <div class="desk">
+        <img class="cat" src="../assets/cat/idle/idle000.png" alt="Oliver on the desk">
+        <img class="screen" src="timer.png" alt="Desktop Pet V2 Phone with the five-minute timer selected">
+    </div>
+</section>
+<section id="pets">
+    <h2>Find your desk buddy.</h2>
+    <div id="buddies">
+        <article><div class="photo"><img src="../assets/cat/idle/idle000.png" alt=""></div>
+        <h3>Oliver</h3><strong>Free · Included</strong><p>He wanders across your desktop, washes his paws and settles in for a nap.</p></article>
+    </div>
+    <p role="status" class="catalog-status">Loading pets…</p>
+</section>
+<section id="features">
+    <div>
+        <b class="label">Inside the V2 Phone</b>
+        <h2>One task at a time.</h2>
+        <button data-shot="timer" aria-pressed="true"><strong>Timer</strong>Pick a preset or set your own countdown.</button>
+        <button data-shot="focus" aria-pressed="false"><strong>Focus</strong>Set aside time for a task and check it off when you’re done.</button>
+        <button data-shot="reminders" aria-pressed="false"><strong>Reminders</strong>Set a time for lunch, a stretch or your next call.</button>
+        <button data-shot="store" aria-pressed="false"><strong>Adopt a Pet</strong>Meet your next companion in the Pet Store.</button>
+        <button id="demo">Try the timer →</button>
+    </div>
+    <img id="shot" src="timer.png" alt="Timer in the V2 Phone">
+</section>
+<section id="pricing">
+    <h2>What’s free in V2?</h2>
+    <div class="pair">
+      <article><h3>Oliver &amp; tools</h3><strong>Free</strong>
+        <p>Timer, Focus and Reminders come with Oliver.</p>
+        <h4>Want another pet?</h4><p>Pay once per pet. <a href="#pets">See individual prices</a>.</p></article>
+      <article><h3>Desktop Pet AI</h3><strong>$8.99/month</strong>
+        <p>Optional chat with up to 200 messages a day.</p>
+        <h4>Or bring your own API key</h4><p>Use OpenAI, Claude or Grok without a Desktop Pet AI subscription. Provider usage charges may apply.</p></article>
+    </div>
+</section>
+<section id="download">
+    <h2>Bring Oliver home.</h2>
+    <p>V2 is in preview. These free downloads are the current V1 releases.</p>
+    <div class="pair" id="instructions">
+        <div><a class="cta" href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Installer_V1.4.1.dmg"><i class="apple"></i> Mac · v1.4.1</a><p>Open the DMG, drag DesktopPet to Applications and launch it there. Requires macOS 12 or later.</p></div>
+        <div><a class="cta" href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Windows_V1.4.exe"><i class="windows"></i> Windows · v1.4</a><p>Double-click the downloaded EXE to open Oliver on Windows 10 or later (64-bit).</p></div>
+    </div>
+</section>
+<section id="support">
+    <h2>How can we help?</h2>
+    <p>Learn how to set up Oliver, restore a pet or manage your account.</p>
+    <p><a class="cta" href="/support.html">Visit the V2 Help Center →</a></p>
+    <details><summary>Trying Oliver in your browser?</summary>Tap Oliver to open the demo Phone. Use Settings to pause roaming or Hide Oliver to put him away. Timers run in this tab. Chat and purchases are previews only.</details>
+    <p id="feedback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSf2PR9yN-ETCj7rlxYmj4YIKMzT3AwbSIagq6MIA33tsbxzRg/viewform?usp=dialog">Send feedback or report a bug ↗</a></p>
+    <div class="newsletter" id="updates"><h3>News from Oliver</h3>
+        <p>Get release notes and new pet announcements by email.</p>
+        <form action="https://assets.mailerlite.com/jsonp/1865255/forms/168589648891741699/subscribe" method="post" target="_blank">
+            <input type="email" name="fields[email]" required aria-label="Email address" placeholder="Email address">
+            <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+            <button class="cta">Subscribe</button>
+        </form><small id="signup" role="status">Preview only · No emails submitted</small>
+    </div>
+    <details><summary>Announcements</summary><div id="announcement-list"></div><p id="announcement-status"></p></details>
+</section>
+</main>
+<footer>
+    <a href="/versions.html">Release history</a><a href="/news.html">News</a>
+    <a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/license.html">License</a>
+    <a href="/support.html">Help Center</a><a href="/downloads.html">Downloads</a>
+    <a href="/purchases.html">Purchases &amp; refunds</a><a href="/subscriptions.html">Subscriptions</a>
+    <a href="/credits.html">Artwork credits</a><a href="mailto:support@desktoppet.app">Contact</a>
+    <small>© <span id="current-year"></span> Desktop Pet</small>
+</footer>
+<div class="dock"><button id="visibility">Hide Oliver</button></div>
+    <button id="oliver" aria-haspopup="dialog" aria-label="Open Oliver’s Phone">
+        <img alt="" draggable="false" src="../assets/cat/idle/idle000.png">
+    </button>
+
+    <!-- V2 Phone. SVG paths from ui/phone.py, not the browser prototype. -->
+    <dialog id="bubble" aria-labelledby="phone-title" aria-description="Local browser demo">
+        <header>
+            <div><button class="chat-controls" disabled aria-label="AI settings in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.4V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.05" fill="currentColor"/><rect x="5.5" y="7.2" width="13" height="11.3" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.6" cy="12.4" r="1.05" fill="currentColor"/><circle cx="14.4" cy="12.4" r="1.05" fill="currentColor"/></svg></button></div>
+            <strong id="phone-title">Chat</strong>
+            <div class="phone-actions">
+                <div class="chat-controls">
+                    <button disabled aria-label="Chat history in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                    <button disabled aria-label="New chat in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.8 5.2 18.8 10.2 9.2 19.8H4.2v-5L13.8 5.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.6 7.4 16.6 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                </div>
+                <button id="close-chat" aria-label="Close Phone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+        </header>
+        <div id="panel-chat" class="panel">
+            <p class="muted">Browser demo · Sample conversation</p>
+            <p class="message question">Oliver, can we try a timer?</p>
+            <p class="message reply">Of course! Open Tools and press Start for a ten-second timer. I’ll keep you company.</p>
+            <p class="message reply">Want to play? Find me in My Pets → Animations.</p>
+            <div class="filler"></div>
+            <p class="muted">No live AI or saved data here. <a href="#download">Download the desktop app</a> for chat and voice.</p>
+            <div class="composer">
+                <input disabled placeholder="Ask me something" aria-label="Chat in desktop app">
+                <button disabled aria-label="Speak in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20M9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                <button class="primary" disabled aria-label="Send in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4.5 3.8 10.4a.7.7 0 0 0 0 1.3l6.2 2.3 2.3 6.2a.7.7 0 0 0 1.3 0L20 4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10 13.5 3.1-3.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+        </div>
+        <div id="panel-tools" class="panel" hidden>
+            <div class="segments" role="group" aria-label="Tools">
+                <button data-view="timer" aria-pressed="true">Timer</button>
+                <button data-view="focus" aria-pressed="false">Focus</button>
+                <button data-view="reminders" aria-pressed="false">Reminders</button>
+            </div>
+            <div id="timer" class="view">
+                <div class="timer-face">
+                    <svg viewBox="0 0 168 168" aria-hidden="true">
+                        <rect x="10" y="10" width="147" height="147"/>
+                        <rect id="timer-progress" pathLength="1" x="10" y="10" width="147" height="147"/>
+                    </svg>
+                    <div><p id="timer-digits">00:10</p><p class="muted" id="timer-caption">Local timer</p></div>
+                </div>
+                <div class="timer-actions">
+                    <button id="timer-cancel">Cancel</button>
+                    <button class="primary" id="timer-go">Start</button>
+                </div>
+                <div class="timer-presets" role="group" aria-label="Timer duration">
+                    <button data-seconds="10" aria-pressed="true">10s</button>
+                    <button data-seconds="60" aria-pressed="false">1m</button>
+                    <button data-seconds="300" aria-pressed="false">5m</button>
+                    <button data-seconds="600" aria-pressed="false">10m</button>
+                    <button data-seconds="900" aria-pressed="false">15m</button>
+                    <button data-seconds="1800" aria-pressed="false">30m</button>
+                </div>
+                <p class="muted">Runs in this tab until you reload or leave.</p>
+            </div>
+            <div id="focus" class="view" hidden>
+                <p class="muted">Sample focus items · Try a session</p>
+                <div class="phone-card">
+                    <div class="line"><s>Gather notes</s><span>15 min</span></div>
+                    <div class="line">Write first draft<span>25 min</span></div>
+                    <div class="line">Review draft<span>10 min</span></div>
+                </div>
+                <button class="primary" id="begin-focus">Start 25 min · Write first draft</button>
+            </div>
+            <div id="reminders" class="view" hidden>
+                <p class="muted">Examples only · Schedule reminders in the desktop app.</p>
+                <div class="phone-card">
+                    <strong>Today</strong>
+                    <div class="line">Stretch<span>10:30 AM</span></div>
+                    <div class="line">Lunch break<span>12:00 PM</span></div>
+                    <div class="line">Call Sam<span>3:00 PM</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="panel-pets" class="panel" hidden>
+            <div class="segments" role="group" aria-label="My Pets">
+                <button data-view="collection" aria-pressed="true">Collection</button>
+                <button data-view="animations" aria-pressed="false">Animations</button>
+            </div>
+            <div id="collection" class="view">
+                <div class="phone-card pet-card">
+                    <img src="../assets/cat/idle/idle000.png" alt="">
+                    <div><h3>Oliver</h3><strong>Cat</strong><p class="muted">Active · Free companion</p></div>
+                </div>
+                <button id="play-with">Play with Oliver</button>
+                <p class="muted">Manage your full collection in the desktop app.</p>
+            </div>
+            <div id="animations" class="view" hidden>
+                <strong>Oliver</strong>
+                <div class="studio"><img id="portrait" src="../assets/cat/idle/idle000.png" alt="Oliver"></div>
+                <span role="status" id="reaction">Hi! I’m Oliver.</span>
+                <strong>Play an animation</strong>
+                <div class="segments">
+                    <button data-pet="lick">Pet Oliver</button>
+                    <button data-pet="sleep">Nap</button>
+                    <button data-pet="idle">Resume</button>
+                </div>
+            </div>
+        </div>
+        <div id="panel-store" class="panel" hidden>
+            <h3>Who’s moving onto your desk?</h3>
+            <p class="muted">Pet Store preview · Desktop app only</p>
+            <div class="phone-card pet-card">
+                <img src="../assets/cat/idle/idle000.png" alt="">
+                <div><h3>Oliver</h3><strong>Cat</strong><p>Free · Included</p></div>
+            </div>
+            <p>One-time purchases in V2. Preview only.</p><div id="stock"></div><p role="status" class="catalog-status">Loading pets…</p>
+        </div>
+        <div id="panel-settings" class="panel" hidden>
+            <div class="phone-card">
+                <div class="line">Account<span>Desktop only <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="line">Updates<span>Desktop only <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+            <div class="phone-card">
+                <div class="line"><span id="theme-name">Night</span>
+                    <button id="theme" aria-label="Switch to day"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.5 3.8a7.8 7.8 0 1 0 5.2 13.4A6.6 6.6 0 0 1 15.5 3.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+                </div>
+                <label class="line">Pause roaming in this tab<input type="checkbox" id="still"></label>
+                <p id="motion-note" class="muted"></p>
+            </div>
+            <p class="muted">Preview settings last until you reload this page.</p>
+        </div>
+        <nav id="menu" aria-label="Phone pages">
+            <button data-panel="chat" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 16.5H9l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Chat</span></button>
+            <button data-panel="tools" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.2 5.2a3.4 3.4 0 0 0-4.6 4.2L5 14.9 9.1 19l5.5-5.6a3.4 3.4 0 0 0 4.2-4.6L16.2 11l-3.2-3.2 1.2-2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Tools</span></button>
+            <button data-panel="pets" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.2" cy="8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="11.6" r="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18.5" cy="11.6" r="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>My Pets</span></button>
+            <button data-panel="store" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.2 9.2h11.6l-.8 9.4H7L6.2 9.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.2V7.6a3 3 0 0 1 6 0v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Store</span></button>
+            <button data-panel="settings" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Settings</span></button>
+        </nav>
+    </dialog>
+    <div id="timer-result" role="status"></div>
+</body>
+</html>
