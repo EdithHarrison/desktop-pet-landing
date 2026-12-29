@@ -98,6 +98,43 @@ async function check(name, fn) {
             assert.equal(await text('#reaction'),'Zzz…');
             await click('#close-chat');
         });
+        await check('Day welcome, sample replies, local timer and pet details',async()=>{
+            await p.setViewportSize({width:320,height:568});
+            await p.reload();
+            assert.equal(await p.locator('.screen').getAttribute('src'),'chat.png');
+            for (const name of ['timer','focus','reminders','store']) {
+                await click('[data-shot='+name+']');
+                await p.locator('#shot').evaluate(image=>image.decode());
+                assert.equal(await p.locator('#shot').getAttribute('src'),name+'.png');
+            }
+            await click('#try');
+            assert.equal(await text('#theme-name'),'Day');
+            assert(await p.isDisabled('.composer input'));
+            await click('#prompts button:nth-child(2)');
+            assert.match(await text('#sample-chat .reply'),/Tools/);
+            await click('#back-prompts');
+            await click('[data-panel=tools]');
+            await click('[data-step="60"]');
+            assert.equal(await text('#timer-digits'),'01:10');
+            await click('[data-seconds="10"]');
+            await click('[data-panel=settings]');
+            await click('#theme');
+            assert.equal(await text('#theme-name'),'Night');
+            await click('[data-panel=pets]');
+            await click('#explore');
+            for (const product of data.products) {
+                const card = p.locator('#stock article').filter({hasText:product.name});
+                assert.equal(await card.locator('img').getAttribute('src'),new URL(product.thumbnail_url).pathname);
+                await card.locator('button').click();
+                await card.locator('.studio img').evaluate(image=>image.decode());
+                assert.equal(await card.locator('p').textContent(),product.description);
+                await card.locator('button').click();
+            }
+            await click('#close-chat');
+            await p.setViewportSize({width:1440,height:900});
+            await p.reload();
+            assert.equal(await text('#theme-name'),'Day');
+        });
         await check('fixture changes, loading, cache, empty and offline',async()=>{
             let mode='changed';
             await p.route('**/catalog.json',async route=>{

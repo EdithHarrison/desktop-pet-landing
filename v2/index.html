@@ -38,7 +38,7 @@
     </div>
     <div class="desk">
         <img class="cat" src="../assets/cat/idle/idle000.png" alt="Oliver on the desk">
-        <img class="screen" src="timer.png" alt="Desktop Pet V2 Phone with the five-minute timer selected">
+        <img class="screen" src="chat.png" alt="Oliver welcomes you to Chat in the Desktop Pet V2 Phone">
     </div>
 </section>
 <section id="pets">
@@ -111,27 +111,36 @@
     </button>
 
     <!-- V2 Phone. SVG paths from ui/phone.py, not the browser prototype. -->
-    <dialog id="bubble" aria-labelledby="phone-title" aria-description="Local browser demo">
+    <dialog id="bubble" class="day" aria-labelledby="phone-title" aria-description="Local browser demo">
         <header>
-            <div><button class="chat-controls" disabled aria-label="AI settings in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.4V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.05" fill="currentColor"/><rect x="5.5" y="7.2" width="13" height="11.3" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.6" cy="12.4" r="1.05" fill="currentColor"/><circle cx="14.4" cy="12.4" r="1.05" fill="currentColor"/></svg></button></div>
             <strong id="phone-title">Chat</strong>
             <div class="phone-actions">
                 <div class="chat-controls">
-                    <button disabled aria-label="Chat history in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                    <button disabled aria-label="Chat history in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>History</button>
                     <button disabled aria-label="New chat in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.8 5.2 18.8 10.2 9.2 19.8H4.2v-5L13.8 5.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.6 7.4 16.6 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
                 </div>
                 <button id="close-chat" aria-label="Close Phone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </div>
         </header>
         <div id="panel-chat" class="panel">
-            <p class="muted">Browser demo · Sample conversation</p>
-            <p class="message question">Oliver, can we try a timer?</p>
-            <p class="message reply">Of course! Open Tools and press Start for a ten-second timer. I’ll keep you company.</p>
-            <p class="message reply">Want to play? Find me in My Pets → Animations.</p>
-            <div class="filler"></div>
-            <p class="muted">No live AI or saved data here. <a href="#download">Download the desktop app</a> for chat and voice.</p>
+            <div id="welcome">
+                <div class="avatar"><img src="../assets/cat/idle/idle000.png" alt=""></div>
+                <h3>Hi, I’m Oliver!</h3>
+                <p class="muted">What’s on your mind?</p>
+            </div>
+            <div id="prompts">
+                <button data-answer="Pick one small task, take a stretch break, then make time for something fun. I’ll keep you company!"><span aria-hidden="true">☑</span>Help me plan my afternoon</button>
+                <button data-answer="Pick one question and try answering it from memory. Open Tools, choose 5m and start the timer."><span aria-hidden="true">◷</span>Give me a five-minute study tip</button>
+                <button data-answer="A tiny cat found a sunbeam on a desk. He saved half of it for a friend."><span aria-hidden="true">☵</span>Tell me a tiny story</button>
+            </div>
+            <div id="sample-chat" hidden>
+                <p class="question"></p>
+                <p class="reply" role="status"></p>
+                <button id="back-prompts">More prompts</button>
+            </div>
+            <p class="demo-note">Sample replies only · <a href="#download">Get the app</a> for chat and voice</p>
             <div class="composer">
-                <input disabled placeholder="Ask me something" aria-label="Chat in desktop app">
+                <input disabled placeholder="Message Oliver" aria-label="Chat in desktop app">
                 <button disabled aria-label="Speak in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20M9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
                 <button class="primary" disabled aria-label="Send in desktop app"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4.5 3.8 10.4a.7.7 0 0 0 0 1.3l6.2 2.3 2.3 6.2a.7.7 0 0 0 1.3 0L20 4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10 13.5 3.1-3.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </div>
@@ -143,17 +152,22 @@
                 <button data-view="reminders" aria-pressed="false">Reminders</button>
             </div>
             <div id="timer" class="view">
-                <div class="timer-face">
+                <div id="time-picker" aria-label="Timer duration">
+                    <div><button data-step="3600" aria-label="Add hour">+</button><strong>00</strong>
+                        <button data-step="-3600" aria-label="Subtract hour">−</button>HR</div>
+                    <div><button data-step="60" aria-label="Add minute">+</button><strong>00</strong>
+                        <button data-step="-60" aria-label="Subtract minute">−</button>MIN</div>
+                    <div><button data-step="1" aria-label="Add second">+</button><strong>00</strong>
+                        <button data-step="-1" aria-label="Subtract second">−</button>SEC</div>
+                </div>
+                <div class="timer-face" hidden>
                     <svg viewBox="0 0 168 168" aria-hidden="true">
-                        <rect x="10" y="10" width="147" height="147"/>
-                        <rect id="timer-progress" pathLength="1" x="10" y="10" width="147" height="147"/>
+                        <circle cx="84" cy="84" r="78"/>
+                        <circle id="timer-progress" pathLength="1" cx="84" cy="84" r="78"/>
                     </svg>
                     <div><p id="timer-digits">00:10</p><p class="muted" id="timer-caption">Local timer</p></div>
                 </div>
-                <div class="timer-actions">
-                    <button id="timer-cancel">Cancel</button>
-                    <button class="primary" id="timer-go">Start</button>
-                </div>
+                <strong class="eyebrow">Quick picks</strong>
                 <div class="timer-presets" role="group" aria-label="Timer duration">
                     <button data-seconds="10" aria-pressed="true">10s</button>
                     <button data-seconds="60" aria-pressed="false">1m</button>
@@ -162,18 +176,24 @@
                     <button data-seconds="900" aria-pressed="false">15m</button>
                     <button data-seconds="1800" aria-pressed="false">30m</button>
                 </div>
-                <p class="muted">Runs in this tab until you reload or leave.</p>
+                <input id="timer-title" placeholder="Timer title (optional)" aria-label="Timer title (optional)" maxlength="40">
+                <p class="demo-note">Runs in this tab until you reload or leave.</p>
+                <div class="timer-actions">
+                    <button id="timer-cancel" hidden>Cancel</button>
+                    <button class="primary" id="timer-go">Start timer</button>
+                </div>
             </div>
             <div id="focus" class="view" hidden>
-                <p class="muted">Sample focus items · Try a session</p>
+                <strong class="eyebrow">Sample focus list · 1 of 3 done</strong>
                 <div class="phone-card">
-                    <div class="line"><s>Gather notes</s><span>15 min</span></div>
-                    <div class="line">Write first draft<span>25 min</span></div>
-                    <div class="line">Review draft<span>10 min</span></div>
+                    <div class="line">Write first draft<span>25:00</span></div>
+                    <div class="line">Review draft<span>10:00</span></div>
+                    <div class="line"><s>Gather notes</s><span>Completed</span></div>
                 </div>
                 <button class="primary" id="begin-focus">Start 25 min · Write first draft</button>
             </div>
             <div id="reminders" class="view" hidden>
+                <div id="week" aria-label="This week"></div>
                 <p class="muted">Examples only · Schedule reminders in the desktop app.</p>
                 <div class="phone-card">
                     <strong>Today</strong>
@@ -189,12 +209,14 @@
                 <button data-view="animations" aria-pressed="false">Animations</button>
             </div>
             <div id="collection" class="view">
-                <div class="phone-card pet-card">
-                    <img src="../assets/cat/idle/idle000.png" alt="">
-                    <div><h3>Oliver</h3><strong>Cat</strong><p class="muted">Active · Free companion</p></div>
+                <div class="studio"><img src="../assets/cat/idle/idle000.png" alt=""></div>
+                <div class="phone-card"><h3>Oliver <small>Cat</small></h3><p class="muted">Active in this demo</p></div>
+                <strong class="eyebrow">Your collection</strong>
+                <div class="selected-pet"><img src="../assets/cat/idle/idle000.png" alt="">✓ Oliver</div>
+                <div class="segments pet-actions">
+                    <button id="explore">Explore Pet Store</button>
+                    <button class="primary" id="play-with">Play an animation</button>
                 </div>
-                <button id="play-with">Play with Oliver</button>
-                <p class="muted">Manage your full collection in the desktop app.</p>
             </div>
             <div id="animations" class="view" hidden>
                 <strong>Oliver</strong>
@@ -209,22 +231,20 @@
             </div>
         </div>
         <div id="panel-store" class="panel" hidden>
-            <h3>Who’s moving onto your desk?</h3>
-            <p class="muted">Pet Store preview · Desktop app only</p>
-            <div class="phone-card pet-card">
-                <img src="../assets/cat/idle/idle000.png" alt="">
-                <div><h3>Oliver</h3><strong>Cat</strong><p>Free · Included</p></div>
-            </div>
-            <p>One-time purchases in V2. Preview only.</p><div id="stock"></div><p role="status" class="catalog-status">Loading pets…</p>
+            <h3>Meet your next buddy</h3>
+            <p role="status" class="catalog-status">Loading pets…</p>
+            <div id="stock"></div>
+            <p class="muted">Oliver is included. Other pets are one-time purchases in the desktop app only.</p>
         </div>
         <div id="panel-settings" class="panel" hidden>
             <div class="phone-card">
                 <div class="line">Account<span>Desktop only <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
                 <div class="line">Updates<span>Desktop only <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
             </div>
+            <strong class="eyebrow">Appearance &amp; motion</strong>
             <div class="phone-card">
-                <div class="line"><span id="theme-name">Night</span>
-                    <button id="theme" aria-label="Switch to day"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.5 3.8a7.8 7.8 0 1 0 5.2 13.4A6.6 6.6 0 0 1 15.5 3.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+                <div class="line">Theme<span id="theme-name">Day</span>
+                    <button id="theme" aria-label="Switch to night"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.5 3.8a7.8 7.8 0 1 0 5.2 13.4A6.6 6.6 0 0 1 15.5 3.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
                 </div>
                 <label class="line">Pause roaming in this tab<input type="checkbox" id="still"></label>
                 <p id="motion-note" class="muted"></p>

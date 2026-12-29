@@ -29,19 +29,36 @@ function renderProducts(rows, message) {
             const image = new Image();
             image.src = new URL(product.thumbnail_url).pathname;
             image.alt = product.name;
-            const frame = compact ? image : document.createElement('div');
-            if (!compact) {
-                frame.className = 'photo';
-                frame.append(image);
-            }
+            const frame = document.createElement('div');
+            frame.className = compact ? 'pet-photo' : 'photo';
+            frame.append(image);
             const copy = document.createElement('div');
             const title = document.createElement('h3');
             title.textContent = product.name;
             const price = document.createElement('strong');
-            price.textContent = '$' + (product.price_cents / 100).toFixed(2) + ' one-time';
+            price.textContent = '$' + (product.price_cents / 100).toFixed(2) + (compact ? '' : ' one-time');
             const description = document.createElement('p');
             description.textContent = product.description;
             copy.append(title,price,description);
+            if (compact) {
+                const summary = product.description.split(/(?<=\.) /, 1)[0];
+                description.textContent = summary;
+                const view = document.createElement('button');
+                view.className = 'primary';
+                view.textContent = 'View pet';
+                view.setAttribute('aria-label', 'View ' + product.name);
+                view.setAttribute('aria-expanded', 'false');
+                view.onclick = () => {
+                    const open = item.classList.toggle('expanded');
+                    view.setAttribute('aria-expanded', String(open));
+                    view.textContent = open ? 'Back to list' : 'View pet';
+                    view.setAttribute('aria-label', open ? 'Back to list' : 'View ' + product.name);
+                    description.textContent = open ? product.description : summary;
+                    frame.classList.toggle('studio', open);
+                    item.scrollIntoView({block:'nearest'});
+                };
+                copy.append(view);
+            }
             item.append(frame,copy);
             document.querySelector(compact ? '#stock' : '#buddies').append(item);
         }

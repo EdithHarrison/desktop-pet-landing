@@ -1,5 +1,7 @@
-## Pending Phone visuals
+## V2 Phone visual review
 
-The browser Phone is a temporary interactive demo. Its controls and the four desktop screenshots illustrate V2 functionality. Final visual matching is pending approval of the desktop Phone palette.
+Run `python3 v2/review.py` and open http://127.0.0.1:8742/v2/. Compare the Day Chat hero and the Timer, Focus, Reminders and Store showcase with the approved desktop Phone at `ce07be12`. These are individual Qt captures with sample data. Store uses the public pet artwork and shows the desktop test environment’s practice-only notice.
 
-After palette approval, recapture Timer (also used in the hero), Focus, Reminders and the Pet Store from the approved desktop UI with disposable sample data. Check the browser Phone against both themes and retest mobile layouts before release.
+Select **Try Oliver** or tap the roaming cat. Check the five tabs, Night under Settings, timer controls, sample replies and Store detail views on desktop and mobile. Reload to return to Day. The demo uses local examples and the existing catalog snapshot. It cannot sign in, chat with a live provider, purchase pets or schedule reminders.
+
+Visual approval is pending. Production catalog, routing and legal review remain separate release gates.
