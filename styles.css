@@ -142,6 +142,28 @@ body {
     color: #000;
 }
 
+/* Temporary V2 release notice on the live V1 landing page. */
+.home-hero { padding-block: 90px 24px; }
+.launch-status {
+    border: 2px solid #000;
+    background: #fff3c4;
+    color: #1e293b;
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+    box-shadow: 3px 3px #000;
+    text-align: left;
+}
+.launch-status strong {
+    display: block;
+    font: 700 1.05rem/1.4 'Courier New', monospace;
+}
+.launch-status p {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+#updates { scroll-margin-top: 100px; }
+
 .hero-title {
     font-size: 3.5rem;
     font-weight: 700;
