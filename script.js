@@ -350,44 +350,6 @@ document.addEventListener('DOMContentLoaded', function() {
         currentYearElement.textContent = new Date().getFullYear();
     }
     
-    // Email subscription functionality
-    window.subscribeToUpdates = function() {
-        const emailInput = document.getElementById('email-input');
-        const email = emailInput.value.trim();
-        
-        if (!email) {
-            alert('Please enter a valid email address.');
-            return;
-        }
-        
-        if (!isValidEmail(email)) {
-            alert('Please enter a valid email address.');
-            return;
-        }
-        
-        // Show loading state
-        const button = document.querySelector('.btn-primary');
-        const originalText = button.innerHTML;
-        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
-        button.disabled = true;
-        
-        // For now, show a temporary message until MailerLite is set up
-        setTimeout(() => {
-            alert('Thank you for your interest! Email subscription is being set up. Please check back soon or contact us at support@desktoppet.app');
-            emailInput.value = '';
-            button.innerHTML = originalText;
-            button.disabled = false;
-        }, 1500);
-        
-        // TODO: Replace with actual MailerLite form integration
-        // This will be updated once you complete the MailerLite setup
-    };
-    
-    function isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
-    }
-    
     // Enhanced pixelated cat animation in hero section
     const pixelCat = document.getElementById('pixel-cat');
     if (pixelCat) {

@@ -1306,22 +1306,6 @@ button.btn-download {
     flex-wrap: wrap;
 }
 
-.email-input {
-    flex: 1;
-    min-width: 200px;
-    padding: 0.75rem 1rem;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-family: 'Courier New', monospace;
-    transition: border-color 0.3s ease;
-}
-
-.email-input:focus {
-    outline: none;
-    border-color: #3b82f6;
-}
-
 .subscription-note {
     font-size: 0.9rem;
     color: #94a3b8;
@@ -1645,10 +1629,6 @@ button.btn-download {
         margin-bottom: 1rem;
     }
     
-    .subscription-form {
-        flex-direction: column;
-    }
-    
     .requirements-grid {
         grid-template-columns: 1fr;
     }
@@ -1681,48 +1661,30 @@ button.btn-download {
     }
 }
 
-/* Subscription card (MailerLite) */
+/* Kit uses its own form markup; keep the provider badge legible. */
+.newsletter-content { min-width: 0; max-width: 100%; width: 100%; }
 .subscription-form {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: block;
+    background: #fff;
+    color: #111;
+    border: 2px solid #000;
+    padding: 0.75rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
-.subscription-form .ml-form-embedContainer { width: 100%; }
-.subscription-form .ml-form-embedWrapper.embedForm {
-  max-width: 480px;
-  width: 100%;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
+.subscription-form .formkit-form { max-width: 100% !important; margin: 0 auto; }
+.subscription-form input[type="email"],
+.subscription-form button[type="submit"] {
+    border-radius: 0 !important;
 }
-.subscription-form .ml-form-horizontalRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
+.subscription-form input[type="email"]:focus-visible,
+.subscription-form button[type="submit"]:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
 }
-@media (max-width: 640px) {
-  .subscription-form .ml-form-horizontalRow { grid-template-columns: 1fr; }
-}
-.subscription-form input[type="email"] {
-  font-family: inherit;
-  font-size: 1rem;
-  border-radius: 10px;
-  padding: 0.75rem 0.85rem;
-  width: 100%;
-  border: 2px solid #ccc;
-}
-.subscription-form button.primary {
-  font-family: inherit;
-  font-size: 1rem;
-  border-radius: 10px;
-  padding: 0.75rem 0.85rem;
-  border: none;
-  background: #000;
-  color: #fff;
-  cursor: pointer;
-}
-.subscription-form button.primary:hover { opacity: 0.9; }
+.subscription-form p { color: #111; }
+.subscription-note a { color: #ffdf75; text-decoration: underline; }
 
 /* Footer Donation Section */
 .footer-donation-section {
@@ -1758,6 +1720,3 @@ button.btn-download {
     font-size: 0.9rem;
 }
 
-/* Prevent ML's fixed width from overriding */
-#mlb2-32236243 .ml-form-embedWrapper.embedDefault,
-#mlb2-32236243 .ml-form-embedWrapper.embedPopup { width: 100% !important; }
