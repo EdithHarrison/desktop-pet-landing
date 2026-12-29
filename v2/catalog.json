@@ -1,0 +1,93 @@
+{
+  "products": [
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "species": "Dog",
+      "breed": null,
+      "description": "Trots, then breaks into a run and a leap. Naps on the desk and startles if you tap him.",
+      "price_cents": 499,
+      "currency": "USD",
+      "pack_version": "1.0.0",
+      "min_app_version": "2.0.0",
+      "animation_states": [
+        "idle",
+        "walk_left",
+        "walk_right",
+        "run_left",
+        "run_right",
+        "jump_left",
+        "jump_right",
+        "sleep",
+        "falling_asleep",
+        "eat",
+        "lick",
+        "sit",
+        "bark",
+        "attack",
+        "hurt"
+      ],
+      "thumbnail_url": "http://127.0.0.1:8742/thumbnails/pepper/c549c8e68fda0aceb9872af3638a2f2c120244196c02a15b40a5e011fe950e24.png",
+      "preview_url": "http://127.0.0.1:8742/previews/pepper/773ebb46c99125ab929453371b4c86fe8401b69aa4e53f080966214c5f539b5d.petpreview"
+    },
+    {
+      "id": "snowball",
+      "name": "Snowball",
+      "species": "Bunny",
+      "breed": null,
+      "description": "Hops the desk, sits, and curls up to sleep. Hungry, she nibbles a carrot. A tap makes her flinch, then swat.",
+      "price_cents": 499,
+      "currency": "USD",
+      "pack_version": "1.0.0",
+      "min_app_version": "2.0.0",
+      "animation_states": [
+        "idle",
+        "walk_left",
+        "walk_right",
+        "run_left",
+        "run_right",
+        "jump_left",
+        "jump_right",
+        "sleep",
+        "falling_asleep",
+        "eat",
+        "lick",
+        "sit",
+        "attack",
+        "hurt"
+      ],
+      "thumbnail_url": "http://127.0.0.1:8742/thumbnails/snowball/59a4e31ef93a00f913cc7f2e4eecc22d7c059dccb42e2b490319a1a8ca723b9b.png",
+      "preview_url": "http://127.0.0.1:8742/previews/snowball/c2e8323253fb201ed74f8bf7c49e0d6749868ce8fae9e7eb27d708e9722ec4fd.petpreview"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "species": "Cat",
+      "breed": null,
+      "description": "A cat who strolls, sprints, leaps, and eats from the bowl.",
+      "price_cents": 499,
+      "currency": "USD",
+      "pack_version": "1.1.0",
+      "min_app_version": "2.0.0",
+      "animation_states": [
+        "idle",
+        "walk_left",
+        "walk_right",
+        "run_left",
+        "run_right",
+        "jump_left",
+        "jump_right",
+        "running_jump_left",
+        "running_jump_right",
+        "sleep",
+        "falling_asleep",
+        "eat",
+        "lick",
+        "attack",
+        "hurt"
+      ],
+      "thumbnail_url": "http://127.0.0.1:8742/thumbnails/onyx/6bfd9dd907bdfacb00e8f7554685730d58a5284b92945efa765069bc7e4eb2bf.png",
+      "preview_url": "http://127.0.0.1:8742/previews/onyx/00919ad4ade178b7f01d57585ae61c6141bce950fd48d09d82a203fd910ff92d.petpreview"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The paw and its ink have low blue values. Drop the pale tile while
+       retaining the source RGB, edge coverage and original alpha. -->
+  <filter id="paw" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -1.22 0 1.07"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</svg>

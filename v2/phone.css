@@ -1,0 +1,165 @@
+/* PhoneWindow dimensions exclude Qt's transparent capture margin. */
+#bubble {
+    --ink:#f2efeb; --muted:#c2bec7; --canvas:#161618; --card:#252428;
+    --soft:#302e33; --line:#444147; --edge:#92909a;
+    --purple:#e4cef6; --tint:#392f44; --sage:#303e29; --leaf:#d5e6bc;
+    --honey:#423421; --tile:#ffffff09;
+    color-scheme:dark;
+    position:fixed; inset:auto; z-index:980;
+    width:min(384px,100vw - 24px); height:min(540px,100dvh - 100px);
+    margin:0; padding:0; color:var(--ink); background:var(--canvas);
+    border:2px solid var(--edge); box-shadow:4px 4px #161516;
+    font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+#bubble.day {
+    --ink:#211f23; --muted:#534f58; --canvas:#fcfaf6; --card:white;
+    --soft:#f2eee9; --line:#dfdbd4; --edge:#29252b;
+    --purple:#693785; --tint:var(--lilac); --sage:#d5e6bc; --leaf:#385827;
+    --honey:#fff0cb; --tile:#40204c0a;
+    color-scheme:light;
+}
+#bubble[open] { display:grid; grid-template-rows:44px minmax(0,1fr) 58px; }
+#bubble [hidden], #bubble:not(.day) #theme svg:last-child,
+#bubble.day #theme svg:first-child, #motion-note:empty { display:none!important; }
+#bubble button {
+    display:grid; place-items:center; min-height:32px; padding:0 4px;
+    font:inherit; font-weight:600; border-radius:0; background:var(--soft);
+}
+#bubble button:disabled { cursor:default; }
+#bubble button:enabled:hover { box-shadow:inset 0 -3px var(--purple); }
+#bubble :focus-visible { outline:3px solid var(--purple); outline-offset:-3px; }
+#bubble button.primary:focus-visible, #bubble button[aria-pressed=true]:focus-visible { outline-color:#4a2470; }
+#bubble svg { display:block; width:17px; height:17px; }
+#bubble header,.phone-actions,.chat-controls,.composer,#menu,.segments,.line,.line span,.timer-actions {
+    display:flex; align-items:center; gap:5px;
+}
+#bubble header {
+    padding:0 10px 0 20px; justify-content:space-between;
+    background:repeating-conic-gradient(var(--tile) 0 25%,transparent 0 50%) 0 0/8px 8px;
+}
+#phone-title,#bubble h3 { font-size:18px; letter-spacing:-.04em; }
+#bubble header button,#bubble #theme,#bubble .composer button {
+    display:flex; justify-content:center; min-width:32px; gap:4px;
+    background:transparent; color:var(--purple); font-weight:500;
+}
+#bubble .chat-controls button:first-child { color:var(--ink); font-size:12px; }
+#menu { border-top:1px solid var(--line); background:var(--card); padding:2px 4px; }
+#bubble #menu button {
+    flex:1; min-width:0; height:50px; font-size:11px; font-weight:400;
+    align-content:center; gap:2px; white-space:nowrap; color:var(--muted); background:none;
+}
+#bubble #menu svg { width:42px; height:22px; padding:3px 12px; }
+#bubble #menu button[aria-pressed=true] { color:var(--ink); font-weight:700; }
+#menu [aria-pressed=true] svg {
+    color:#161516; background:var(--gold);
+    clip-path:polygon(0 14%,8% 14%,8% 0,92% 0,92% 14%,100% 14%,100% 86%,92% 86%,92% 100%,8% 100%,8% 86%,0 86%);
+}
+#bubble .panel,#bubble .view { display:flex; flex-direction:column; gap:10px; }
+#bubble .panel { padding:8px 14px 10px; overflow:auto; min-height:0; scrollbar-width:thin; }
+#bubble .panel > *,#bubble .view > * { flex-shrink:0; }
+#bubble .view { flex-grow:1; }
+#bubble .muted,#bubble .line span,.demo-note,.eyebrow { color:var(--muted); }
+.demo-note { font-size:12px; text-align:center; }
+.eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.12em; margin-top:6px; }
+#bubble .segments button { min-height:28px; flex:1; }
+#bubble .segments [aria-pressed=true] { text-decoration:underline; text-underline-offset:3px; }
+#bubble button.primary,#bubble .segments [aria-pressed=true] { background:var(--gold); color:#161516; }
+#bubble button.primary { min-height:36px; border:1px solid #665019; }
+#bubble .phone-card { padding:6px 12px; background:var(--card); border-bottom:1px solid var(--line); }
+#bubble .line { justify-content:space-between; min-height:44px; }
+.line + .line { border-top:1px solid var(--line); }
+.line input { width:18px; height:18px; accent-color:var(--gold); }
+#theme-name { margin-left:auto; }
+#bubble input:not([type=checkbox]) {
+    font:inherit; color:inherit; background:var(--canvas); border:1px solid #89848e;
+    padding:0 14px; min-width:0; height:36px; border-radius:0;
+}
+#bubble input::placeholder { color:var(--muted); opacity:1; }
+.composer input { flex:1; }
+#bubble .composer button { width:36px; height:36px; }
+#welcome { flex:auto; display:grid; align-content:center; justify-items:center; gap:4px; padding:4px 0; }
+#bubble #welcome h3 { font-size:21px; }
+.avatar { width:80px; height:64px; position:relative; background:var(--honey); border-radius:35%; }
+#bubble img { image-rendering:pixelated; }
+.avatar img,.selected-pet img { position:absolute; width:200%; top:50%; left:50%; transform:translate(-50%,-50%); }
+.avatar::after { content:'+'; position:absolute; top:4px; left:-6px; color:var(--purple); font:bold 18px monospace; text-shadow:82px 22px var(--leaf),68px -10px var(--gold); }
+#prompts,#sample-chat { display:grid; gap:6px; }
+#prompts button { display:flex; justify-content:start; gap:6px; text-align:left; padding:6px 12px; background:var(--card); border-bottom:1px solid var(--line); }
+#prompts span { background:var(--tint); color:var(--purple); font-size:17px; width:26px; text-align:center; }
+#prompts button:nth-child(2) span { background:var(--sage); color:var(--leaf); }
+#sample-chat p { max-width:88%; padding:10px 12px; }
+.question { justify-self:end; background:var(--honey); }
+.reply { background:var(--tint); }
+#time-picker { display:flex; justify-content:center; background:var(--card); }
+#time-picker div { display:grid; justify-items:center; width:27%; color:var(--muted); padding:4px 0 10px; position:relative; }
+#time-picker div + div::before { content:':'; position:absolute; left:0; top:46px; }
+#time-picker button { background:none; font-size:19px; color:var(--purple); width:46px; }
+#time-picker strong { font-size:36px; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums; }
+.timer-face { position:relative; display:grid; place-items:center; height:168px; text-align:center; }
+#bubble .timer-face svg { position:absolute; width:168px; height:168px; fill:none; stroke-width:10; stroke:var(--line); transform:rotate(-90deg); }
+#timer-progress { stroke:var(--gold); stroke-dasharray:1; }
+#timer-digits { font-size:27px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+#timer-caption { max-width:122px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#timer.active :is(#time-picker,.eyebrow,.timer-presets,#timer-title) { display:none; }
+.timer-actions,#begin-focus,.pet-actions { margin-top:auto; }
+.timer-actions button { flex:1; min-height:38px; }
+.timer-presets,#week { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; }
+#bubble .timer-presets button { font-size:12px; background:var(--sage); font-weight:400; }
+#bubble .timer-presets [aria-pressed=true] { box-shadow:inset 0 -3px var(--leaf); font-weight:700; }
+#timer-title { text-align:center; }
+#week { grid-template-columns:repeat(7,1fr); }
+#week span { background:var(--card); text-align:center; white-space:pre; font-size:12px; padding:5px 0; }
+#week [aria-current] { background:var(--gold); color:#161516; font-weight:bold; }
+#focus .line:first-child { background:var(--sage); margin:0 -12px; padding:0 12px; }
+#timer-result:not(:empty) {
+    position:fixed; bottom:8px; left:50%; transform:translateX(-50%);
+    z-index:1020; padding:10px; background:var(--gold); border:2px solid; pointer-events:none;
+}
+.studio {
+    aspect-ratio:352/138; position:relative; overflow:hidden; isolation:isolate;
+    background:var(--tint);
+}
+.studio::before {
+    content:''; position:absolute; inset:0; z-index:-1;
+    /* Fit the whole desk into the shallow Phone stage without cropping the shelf. */
+    background:#f4eef8 url(desk.svg) center / 100% auto no-repeat;
+    height:213%; transform:scaleY(.47); transform-origin:top;
+}
+#bubble:not(.day) .studio::before { filter:brightness(.46) saturate(.85); }
+.studio img { position:absolute; width:62%; bottom:-15%; left:10%; }
+#collection { gap:6px; }
+#collection small { float:right; color:var(--leaf); font-size:13px; }
+.selected-pet { position:relative; background:var(--honey); padding-top:44px; overflow:hidden; text-align:center; border-bottom:3px solid var(--gold); font-weight:600; }
+.selected-pet img { width:100px; top:20px; }
+#stock { display:grid; gap:10px; overflow:auto; min-height:0; overflow-wrap:anywhere; scrollbar-width:thin; }
+#bubble #panel-store #stock { flex:1 1 auto; }
+#bubble .pet-card { display:grid; grid-template-columns:30% 1fr; gap:12px; align-items:center; padding:12px; }
+#bubble .pet-card h3 { font-size:16px; }
+.pet-card > div:last-child { display:grid; grid-template-columns:1fr auto; align-items:center; gap:5px; }
+.pet-card p,.pet-card button { grid-column:1/-1; }
+.pet-card p { color:var(--muted); }
+.pet-photo:not(.studio) { height:80px; display:grid; place-items:center; overflow:hidden; background:linear-gradient(var(--honey) 80%,#a0b879 80%); }
+.pet-card:nth-child(3n+2) .pet-photo:not(.studio) { background:linear-gradient(var(--tint) 80%,#a0b879 80%); }
+.pet-card:nth-child(3n) .pet-photo:not(.studio) { background:linear-gradient(var(--sage) 80%,#a0b879 80%); }
+.pet-photo:not(.studio) img { height:64px; width:100%; object-fit:contain; transform:translateY(-4px) scale(1.55); }
+.pet-photo img[src*="/onyx/"] { transform:translateY(-5px) scale(2.7); }
+#bubble .pet-card.expanded { grid-template-columns:1fr; }
+.pet-photo.studio img { width:46%; height:100%; left:20%; bottom:-9%; object-fit:contain; }
+.pet-photo.studio img[src*="/onyx/"] { transform:scale(1.65); }
+#panel-store .catalog-status:empty { display:none; }
+#bubble .pet-actions button { min-height:36px; }
+#focus .line { justify-content:start; font-weight:600; }
+#focus .line span { margin-left:auto; font-weight:400; }
+#focus .line::before { content:''; width:14px; height:14px; border:1px solid var(--muted); margin-right:7px; }
+#focus .line:last-child::before { content:'✓'; background:var(--gold); color:#161516; text-align:center; line-height:14px; }
+@media (max-height:600px) {
+    #bubble #timer { gap:6px; }
+    #time-picker strong { font-size:30px; }
+    #time-picker div + div::before { top:40px; }
+}
+@media (max-height:540px) {
+    #panel-store #stock { min-height:180px; }
+}
+@media (max-height:450px) {
+    #bubble { height:calc(100dvh - 24px); z-index:1010; }
+}
