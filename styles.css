@@ -826,6 +826,14 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-download:disabled, .btn-download:disabled:hover {
+    background: #d1d5db;
+    color: #374151;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 .download-card small {
     color: white;
     font-size: 0.85rem;

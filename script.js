@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // downloads.json keeps the last known total. When "api" is set, the live
-    // count comes from the Cloudflare counter and download clicks add 1.
+    // count comes from the Cloudflare counter. V1 downloads are paused.
     const DOWNLOAD_COUNT_URL = 'downloads.json';
     const DOWNLOAD_COUNT_FALLBACK = 20687;
     const DOWNLOAD_COUNT_KEY = 'desktop-pet-download-count';
@@ -170,6 +170,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         try {
             const url = new URL(value);
+            // Archived announcements must not restore direct installer links.
+            if (/\.(dmg|exe|zip|pkg|msi)$/i.test(decodeURIComponent(url.pathname))) {
+                return '';
+            }
             if (url.protocol === 'https:') {
                 return url.href;
             }
@@ -337,21 +341,6 @@ document.addEventListener('DOMContentLoaded', function() {
             setAnnouncementStatus('The latest note could not be loaded.');
         }
     }
-
-    function recordDownloadClick() {
-        if (!downloadCounterApi) {
-            return;
-        }
-        const url = `${downloadCounterApi}/hit`;
-        if (typeof navigator.sendBeacon === 'function' && navigator.sendBeacon(url)) {
-            return;
-        }
-        fetch(url, { method: 'POST', mode: 'cors', keepalive: true });
-    }
-
-    document.querySelectorAll('a[href$=".zip"], a[href$=".dmg"], a[href$=".exe"]').forEach((link) => {
-        link.addEventListener('click', recordDownloadClick);
-    });
 
     loadDownloadCounter();
     

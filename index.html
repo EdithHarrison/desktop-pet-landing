@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Primary SEO Meta Tags -->
-    <title>Desktop Pet - AI-Powered Digital Companion for Productivity | Free Download</title>
-    <meta name="title" content="Desktop Pet - AI-Powered Digital Companion for Productivity | Free Download">
-    <meta name="description" content="Meet your new AI-powered desktop companion! Desktop Pet combines adorable virtual pets with productivity tools, voice chat, focus timers, and smart reminders. Free download for Windows and macOS.">
+    <title>Desktop Pet - AI-Powered Digital Companion for Productivity | V2 Coming Soon</title>
+    <meta name="title" content="Desktop Pet - AI-Powered Digital Companion for Productivity | V2 Coming Soon">
+    <meta name="description" content="Meet your new AI-powered desktop companion! Desktop Pet combines adorable virtual pets with productivity tools, voice chat, focus timers, and smart reminders. Designed for Windows and macOS. V1 downloads are currently paused while V2 is prepared.">
     <meta name="keywords" content="desktop pet, virtual pet, AI companion, productivity app, focus timer, pomodoro timer, voice chat, digital pet, Windows app, macOS app, free download, virtual assistant, cute pet, productivity tool">
     <meta name="author" content="Desktop Pet">
     <meta name="robots" content="index, follow">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://desktoppet.app/">
     <meta property="og:title" content="Desktop Pet - AI-Powered Digital Companion for Productivity">
-    <meta property="og:description" content="Meet your new AI-powered desktop companion! Features adorable virtual pets, voice chat, focus timers, and smart reminders. Free download for Windows and macOS.">
+    <meta property="og:description" content="Meet your new AI-powered desktop companion! Features adorable virtual pets, voice chat, focus timers, and smart reminders. Designed for Windows and macOS. V1 downloads are currently paused while V2 is prepared.">
     <meta property="og:image" content="https://desktoppet.app/assets/app_icon.png">
     <meta property="og:site_name" content="Desktop Pet">
     <meta property="og:locale" content="en_US">
@@ -27,7 +27,7 @@
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://desktoppet.app/">
     <meta property="twitter:title" content="Desktop Pet - AI-Powered Digital Companion for Productivity">
-    <meta property="twitter:description" content="Meet your new AI-powered desktop companion! Features adorable virtual pets, voice chat, focus timers, and smart reminders. Free download for Windows and macOS.">
+    <meta property="twitter:description" content="Meet your new AI-powered desktop companion! Features adorable virtual pets, voice chat, focus timers, and smart reminders. Designed for Windows and macOS. V1 downloads are currently paused while V2 is prepared.">
     <meta property="twitter:image" content="https://desktoppet.app/assets/app_icon.png">
     
     <!-- Additional SEO Meta Tags -->
@@ -55,11 +55,6 @@
       "url": "https://desktoppet.app/",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": ["Windows", "macOS"],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
       "author": {
         "@type": "Organization",
         "name": "Desktop Pet"
@@ -67,10 +62,10 @@
       "screenshot": "https://desktoppet.app/assets/app_icon.png",
       "softwareVersion": "1.4.1",
       "datePublished": "2025-10-03",
-      "dateModified": "2026-12-16"
+      "dateModified": "2026-12-29"
     }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261216a">
+    <link rel="stylesheet" href="styles.css?v=20261229-pause">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P:wght@400&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -112,21 +107,21 @@
                 <div class="hero-buttons">
                     <a href="#download" class="btn btn-primary">
                         <i class="fab fa-windows"></i>
-                        Download for Windows
+                        Windows download status
                     </a>
                     <a href="#download" class="btn btn-secondary">
                         <i class="fab fa-apple"></i>
-                        Download for macOS
+                        macOS download status
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
                         <span class="stat-number is-pending" id="download-count"></span>
-                        <span class="stat-label">Downloads</span>
+                        <span class="stat-label">Lifetime downloads</span>
                     </div>
                     <div class="stat">
                         <span class="stat-number">Free</span>
-                        <span class="stat-label">(Beta)</span>
+                        <span class="stat-label">(V1 beta)</span>
                     </div>
                     <div class="stat">
                         <span class="stat-number">1</span>
@@ -202,7 +197,7 @@
     <section id="download" class="download">
         <div class="container">
             <h2 class="section-title">Download Desktop Pet</h2>
-            <p class="download-description">Choose your platform and start enjoying your digital companion today!</p>
+            <p class="download-description">V1 downloads are temporarily paused while we prepare V2 and review software licensing. Already have Desktop Pet installed? This does not disable your installation. Check the version history or subscribe below for updates.</p>
             
             <div class="download-cards">
                 <div class="download-card">
@@ -215,20 +210,9 @@
                         <span class="file-size">152 MB</span>
                         <span class="file-format">EXE</span>
                     </div>
-                    <a href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Windows_V1.4.exe" class="btn btn-download" id="download-windows">
-                        <i class="fas fa-download"></i>
-                        Download for Windows
-                    </a>
+                    <button type="button" class="btn btn-download" disabled aria-disabled="true" id="download-windows">Download paused</button>
                     <small>v1.4 • Released November 18, 2026</small>
-                    <div class="installation-instructions">
-                        <h4>Installation Instructions:</h4>
-                        <ol>
-                            <li>Download <strong>Desktop Pet.exe</strong>.</li>
-                            <li>Double-click it to open the app. There is no ZIP to extract.</li>
-                            <li>When Windows shows a security warning: <strong>More info</strong> → <strong>Run anyway</strong>.</li>
-                        </ol>
-                        <p><strong>Note:</strong> This app is not digitally signed but is completely safe to use. As an independent developer, I focus resources on features and improvements rather than expensive code signing certificates.</p>
-                    </div>
+                    <div class="installation-instructions"><p>Existing installations are not affected by this download pause. See <a href="license.html">software licensing and notices</a> for details.</p></div>
                     <div class="download-requirements">
                         <h4>System Requirements:</h4>
                         <ul>
@@ -250,21 +234,9 @@
                         <span class="file-size">131 MB</span>
                         <span class="file-format">Universal</span>
                     </div>
-                    <a href="https://github.com/EdithHarrison/desktop-pet-landing/raw/main/DesktopPet_Installer_V1.4.1.dmg" class="btn btn-download" id="download-macos">
-                        <i class="fas fa-download"></i>
-                        Download for macOS
-                    </a>
+                    <button type="button" class="btn btn-download" disabled aria-disabled="true" id="download-macos">Download paused</button>
                     <small>v1.4.1 • macOS fix. Windows remains v1.4.</small>
-                    <div class="installation-instructions">
-                        <h4>Installation Instructions:</h4>
-                        <ol>
-                            <li>Download and mount the DMG file</li>
-                            <li>Drag DesktopPet to Applications folder</li>
-                            <li>Open from Applications folder</li>
-                            <li>When blocked: <strong>"Close"</strong> → System Preferences → Privacy & Security → <strong>"Open Anyway"</strong></li>
-                        </ol>
-                        <p><strong>Note:</strong> This app is not digitally signed but is completely safe to use. As an independent developer, I focus resources on features and improvements rather than expensive code signing certificates.</p>
-                    </div>
+                    <div class="installation-instructions"><p>Existing installations are not affected by this download pause. See <a href="license.html">software licensing and notices</a> for details.</p></div>
                     <div class="download-requirements">
                         <h4>System Requirements:</h4>
                         <ul>
@@ -667,6 +639,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>
